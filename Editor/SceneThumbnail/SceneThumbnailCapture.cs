@@ -14,38 +14,29 @@ namespace IsuzuUtilityTools.SceneThumbnail
         private const int BatchDelayFrames = 5;
 
         /// <summary>
-        /// Captures the current Game View as a thumbnail for the active scene.
+        /// Captures a thumbnail for the active scene.
+        /// Uses the scene's main camera, falls back to SceneView camera.
         /// </summary>
         internal static Texture2D CaptureGameView(int resolution = DefaultResolution)
         {
-            Texture2D screenshot = null;
+            // シーンのカメラを探す
+            var camera = FindSceneCamera();
 
-            try
+            if (camera != null)
             {
-                screenshot = ScreenCapture.CaptureScreenshotAsTexture();
-            }
-            catch
-            {
-                // Game Viewが利用できない場合
-            }
-
-            if (screenshot == null || screenshot.width == 0 || screenshot.height == 0)
-            {
-                // フォールバック: シーンカメラからキャプチャ
-                var camera = FindSceneCamera();
-
-                if (camera == null)
-                {
-                    Debug.LogWarning("[SceneThumbnail] No camera found for capture.");
-                    return null;
-                }
-
                 return CaptureFromCamera(camera, resolution);
             }
 
-            var result = ScaleTexture(screenshot, resolution, resolution);
-            UnityEngine.Object.DestroyImmediate(screenshot);
-            return result;
+            // フォールバック: SceneViewカメラからキャプチャ
+            var sceneView = SceneView.lastActiveSceneView;
+
+            if (sceneView != null && sceneView.camera != null)
+            {
+                return CaptureFromSceneView(sceneView, resolution);
+            }
+
+            Debug.LogWarning("[SceneThumbnail] No camera found for capture.");
+            return null;
         }
 
         /// <summary>
@@ -73,6 +64,39 @@ namespace IsuzuUtilityTools.SceneThumbnail
             finally
             {
                 camera.targetTexture = previousTarget;
+                RenderTexture.active = previousActive;
+                RenderTexture.ReleaseTemporary(rt);
+            }
+        }
+
+        /// <summary>
+        /// Captures a thumbnail from the SceneView camera.
+        /// </summary>
+        internal static Texture2D CaptureFromSceneView(SceneView sceneView, int resolution = DefaultResolution)
+        {
+            var camera = sceneView.camera;
+            var previousActive = RenderTexture.active;
+
+            var rt = RenderTexture.GetTemporary(resolution, resolution, 24, RenderTextureFormat.ARGB32);
+
+            try
+            {
+                var previousTarget = camera.targetTexture;
+
+                camera.targetTexture = rt;
+                sceneView.Repaint();
+                camera.Render();
+
+                RenderTexture.active = rt;
+                var tex = new Texture2D(resolution, resolution, TextureFormat.RGBA32, false);
+                tex.ReadPixels(new Rect(0, 0, resolution, resolution), 0, 0);
+                tex.Apply();
+
+                camera.targetTexture = previousTarget;
+                return tex;
+            }
+            finally
+            {
                 RenderTexture.active = previousActive;
                 RenderTexture.ReleaseTemporary(rt);
             }
