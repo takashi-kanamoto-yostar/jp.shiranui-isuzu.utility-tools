@@ -27,24 +27,24 @@ namespace IsuzuUtilityTools.SceneThumbnail
             }
 
             var resolution = SceneThumbnailSettings.Instance.ThumbnailResolution;
-            var texture = SceneThumbnailCapture.CaptureGameView(resolution);
+            var scenePath = scene.path;
 
-            if (texture == null)
+            // Camera.RenderはOnGUI/MenuItem中に呼べないため、delayCallで遅延実行
+            SceneThumbnailCapture.CaptureCurrentSceneAsync(resolution, texture =>
             {
-                EditorUtility.DisplayDialog(
-                    "Scene Thumbnail",
-                    "キャプチャに失敗しました。Game Viewが表示されていることを確認してください。",
-                    "OK"
-                );
-                return;
-            }
+                if (texture == null)
+                {
+                    Debug.LogWarning("[SceneThumbnail] キャプチャに失敗しました。シーンにカメラがあることを確認してください。");
+                    return;
+                }
 
-            var guid = AssetDatabase.AssetPathToGUID(scene.path);
-            SceneThumbnailCache.Instance.SaveThumbnail(guid, texture);
-            UnityEngine.Object.DestroyImmediate(texture);
+                var guid = AssetDatabase.AssetPathToGUID(scenePath);
+                SceneThumbnailCache.Instance.SaveThumbnail(guid, texture);
+                UnityEngine.Object.DestroyImmediate(texture);
 
-            EditorApplication.RepaintProjectWindow();
-            Debug.Log($"[SceneThumbnail] Captured thumbnail for: {scene.path}");
+                EditorApplication.RepaintProjectWindow();
+                Debug.Log($"[SceneThumbnail] Captured thumbnail for: {scenePath}");
+            });
         }
 
         #endregion

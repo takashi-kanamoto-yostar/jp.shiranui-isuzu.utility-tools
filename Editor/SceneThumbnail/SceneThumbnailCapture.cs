@@ -14,12 +14,24 @@ namespace IsuzuUtilityTools.SceneThumbnail
         private const int BatchDelayFrames = 5;
 
         /// <summary>
-        /// Captures a thumbnail for the active scene.
-        /// Uses the scene's main camera, falls back to SceneView camera.
+        /// Captures a thumbnail for the active scene via delayed callback.
+        /// Camera.Render must not be called during OnGUI (D3D12 command buffer conflict).
         /// </summary>
-        internal static Texture2D CaptureGameView(int resolution = DefaultResolution)
+        internal static void CaptureCurrentSceneAsync(int resolution, Action<Texture2D> onCaptured)
         {
-            // シーンのカメラを探す
+            // delayCallで次フレームに遅延させ、描画パイプライン外でCamera.Renderを呼ぶ
+            EditorApplication.delayCall += () =>
+            {
+                var texture = CaptureCurrentSceneImmediate(resolution);
+                onCaptured?.Invoke(texture);
+            };
+        }
+
+        /// <summary>
+        /// Immediately captures a thumbnail. Must be called outside OnGUI/Repaint.
+        /// </summary>
+        private static Texture2D CaptureCurrentSceneImmediate(int resolution)
+        {
             var camera = FindSceneCamera();
 
             if (camera != null)
@@ -27,7 +39,7 @@ namespace IsuzuUtilityTools.SceneThumbnail
                 return CaptureFromCamera(camera, resolution);
             }
 
-            // フォールバック: SceneViewカメラからキャプチャ
+            // フォールバック: SceneViewカメラ
             var sceneView = SceneView.lastActiveSceneView;
 
             if (sceneView != null && sceneView.camera != null)
@@ -42,7 +54,7 @@ namespace IsuzuUtilityTools.SceneThumbnail
         /// <summary>
         /// Captures a thumbnail from a specific camera using RenderTexture.
         /// </summary>
-        internal static Texture2D CaptureFromCamera(Camera camera, int resolution = DefaultResolution)
+        private static Texture2D CaptureFromCamera(Camera camera, int resolution)
         {
             var previousTarget = camera.targetTexture;
             var previousActive = RenderTexture.active;
@@ -72,7 +84,7 @@ namespace IsuzuUtilityTools.SceneThumbnail
         /// <summary>
         /// Captures a thumbnail from the SceneView camera.
         /// </summary>
-        internal static Texture2D CaptureFromSceneView(SceneView sceneView, int resolution = DefaultResolution)
+        private static Texture2D CaptureFromSceneView(SceneView sceneView, int resolution)
         {
             var camera = sceneView.camera;
             var previousActive = RenderTexture.active;
@@ -84,7 +96,6 @@ namespace IsuzuUtilityTools.SceneThumbnail
                 var previousTarget = camera.targetTexture;
 
                 camera.targetTexture = rt;
-                sceneView.Repaint();
                 camera.Render();
 
                 RenderTexture.active = rt;
@@ -100,22 +111,6 @@ namespace IsuzuUtilityTools.SceneThumbnail
                 RenderTexture.active = previousActive;
                 RenderTexture.ReleaseTemporary(rt);
             }
-        }
-
-        /// <summary>
-        /// Captures a thumbnail from the current scene's main camera.
-        /// </summary>
-        internal static Texture2D CaptureCurrentScene(int resolution = DefaultResolution)
-        {
-            var camera = FindSceneCamera();
-
-            if (camera == null)
-            {
-                Debug.LogWarning("[SceneThumbnail] No camera found in the current scene.");
-                return null;
-            }
-
-            return CaptureFromCamera(camera, resolution);
         }
 
         /// <summary>
@@ -221,18 +216,13 @@ namespace IsuzuUtilityTools.SceneThumbnail
                         return;
                     }
 
-                    var camera = FindSceneCamera();
+                    var texture = CaptureCurrentSceneImmediate(resolution);
 
-                    if (camera != null)
+                    if (texture != null)
                     {
-                        var texture = CaptureFromCamera(camera, resolution);
-
-                        if (texture != null)
-                        {
-                            var guid = AssetDatabase.AssetPathToGUID(scenePath);
-                            SceneThumbnailCache.Instance.SaveThumbnail(guid, texture);
-                            UnityEngine.Object.DestroyImmediate(texture);
-                        }
+                        var guid = AssetDatabase.AssetPathToGUID(scenePath);
+                        SceneThumbnailCache.Instance.SaveThumbnail(guid, texture);
+                        UnityEngine.Object.DestroyImmediate(texture);
                     }
                     else
                     {
