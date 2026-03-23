@@ -267,8 +267,7 @@ namespace IsuzuUtilityTools.SceneThumbnail
 
             if (camera == null)
             {
-                // カメラがない場合はFrameAllで全体を表示
-                sceneView.FrameAll();
+                // カメラがない場合はSceneViewの現在のビューをそのまま使用
                 return;
             }
 
