@@ -1,0 +1,13 @@
+{
+  "name": "jp.shiranui-isuzu.utility-tools",
+  "displayName": "Isuzu Utility Tools",
+  "version": "0.1.0",
+  "author": "Shiranui_Isuzu",
+  "unity": "6000.1",
+  "description": "A collection of utility tools for Unity development.",
+  "keywords": [
+    "Utility",
+    "Tools"
+  ],
+  "dependencies": {}
+}
