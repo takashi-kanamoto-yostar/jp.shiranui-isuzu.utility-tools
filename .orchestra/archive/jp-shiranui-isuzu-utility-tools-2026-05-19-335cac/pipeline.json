@@ -1,0 +1,352 @@
+{
+  "pipeline_id": "jp-shiranui-isuzu-utility-tools-2026-05-19-335cac",
+  "project_cwd": "H:\\Unity Projects\\Unity6.1-URP17-ITS2\\Packages\\jp.shiranui-isuzu.utility-tools",
+  "current_state": "done",
+  "created_at": "2026-05-19T08:51:12.045Z",
+  "description": "オリジナルのHierarchy作成。UE5のアウトライナー的なものを目標とし、MultiColumnHeaderListのHierarchyに近い形式。フォルダの概念も持たせる。",
+  "history": [
+    {
+      "from": "init",
+      "to": "pre_spec_research",
+      "at": "2026-05-19T08:54:33.507Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "pre_spec_research",
+      "to": "spec_ready",
+      "at": "2026-05-19T08:59:56.869Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-19T09:03:06.138Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_passed",
+      "at": "2026-05-19T09:03:35.204Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (warn)"
+    },
+    {
+      "from": "review_passed",
+      "to": "team_spawned",
+      "at": "2026-05-19T09:05:17.804Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T09:45:27.069Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T09:45:27.429Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-19T09:46:21.959Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-19T09:46:22.397Z",
+      "actor": "orchestrator",
+      "note": "Retry #1"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T09:55:11.184Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T09:55:11.579Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-19T09:56:19.043Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-19T09:56:19.451Z",
+      "actor": "orchestrator",
+      "note": "Retry #2"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T09:59:22.318Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T09:59:22.733Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_passed",
+      "at": "2026-05-19T10:01:09.956Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (warn)"
+    },
+    {
+      "from": "verify_passed",
+      "to": "done",
+      "at": "2026-05-19T10:01:20.017Z",
+      "actor": "orchestrator"
+    }
+  ],
+  "spec": {
+    "requirements_path": ".orchestra/spec/requirements.md",
+    "design_path": ".orchestra/spec/design.md",
+    "tasks_path": ".orchestra/spec/tasks.md"
+  },
+  "codex_reviews": [
+    {
+      "review_id": "rev-001",
+      "type": "design-review",
+      "status": "warn",
+      "blocking_issues": [],
+      "warnings": [
+        "M2 activeSceneChangedInEditMode subscription is missing",
+        "M7 sibling reordering is not designed",
+        "M4 nested folder deletion conflicts with the root-return requirement",
+        "Search hiding via display:none may conflict with MultiColumnTreeView virtualization",
+        "Full rebuild strategy may not satisfy the 10,000 GameObject performance target"
+      ],
+      "summary": "Design is directionally valid, but event coverage, D&D ordering, folder deletion semantics, and performance/search implementation details need tightening before implementation.",
+      "raw_output_path": ".orchestra/logs/codex-events-001.jsonl",
+      "completed_at": "2026-05-19T09:03:35.148Z"
+    },
+    {
+      "review_id": "rev-002",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "未保存シーンで仮想フォルダのInstanceIDフォールバック経路が成立しない",
+        "検索結果が一致GameObjectの子孫を丸ごと表示してしまう",
+        "空白右クリック時に選択中ノードのメニューへフォールバックしCreate Folder背景メニューが出ない",
+        "hierarchyChanged debounceが50msではない",
+        "IMGUIを使用しておりM1に反する"
+      ],
+      "warnings": [
+        "Editor/OriginalHierarchy は未追跡で git diff には出ていないためレビュー経路から漏れやすい",
+        "テストは指示に従い未実行"
+      ],
+      "summary": "OriginalHierarchy MVPの中核要件に複数のspec乖離があり、この状態ではfailです。",
+      "raw_output_path": ".orchestra/logs/codex-events-002.jsonl",
+      "completed_at": "2026-05-19T09:47:32.857Z"
+    },
+    {
+      "review_id": "rev-003",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "M3 header right-click column visibility toggle is missing",
+        "M2/M4/M10 expansion state is not persisted or restored"
+      ],
+      "warnings": [
+        "Hierarchy refresh path performs full scan and TreeView Rebuild on hierarchyChanged, conflicting with the specified differential update/performance strategy"
+      ],
+      "summary": "OriginalHierarchy exists in current file state, but required MVP behaviors for column toggling and expansion persistence are not implemented.",
+      "raw_output_path": ".orchestra/logs/codex-events-003.jsonl",
+      "completed_at": "2026-05-19T09:56:45.872Z"
+    },
+    {
+      "review_id": "rev-004",
+      "type": "impl-review",
+      "status": "warn",
+      "blocking_issues": [],
+      "warnings": [
+        "GameObject行のVisibility/Lockが子に伝播しない可能性がありdesignと乖離",
+        "未保存シーンでContextMenuのCreate Folder Here/Move to Folderが使えない",
+        "Visibility/Lock列がリサイズ不可",
+        "OriginalHierarchy実装が未追跡ファイル"
+      ],
+      "summary": "MVP主要構成はあるが、Visibility/Lock、未保存シーンContextMenu、カラムリサイズに仕様乖離がある。",
+      "raw_output_path": ".orchestra/logs/codex-events-004.jsonl",
+      "completed_at": "2026-05-19T10:01:09.908Z"
+    }
+  ],
+  "team": {
+    "team_name": "hierarchy-impl",
+    "members": [
+      {
+        "name": "foundation",
+        "role": "Foundation (T1,T2)",
+        "model": "opus",
+        "tasks_assigned": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "name": "folder-core",
+        "role": "Folder Core (T3,T4)",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "name": "ui-view",
+        "role": "UI View (T5,T6)",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "name": "ux-features",
+        "role": "UX Features (T7,T8,T9)",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "7",
+          "8",
+          "9"
+        ]
+      },
+      {
+        "name": "interactions",
+        "role": "Interactions (T10,T11)",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "10",
+          "11"
+        ]
+      },
+      {
+        "name": "integration",
+        "role": "Integration (T12)",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "12"
+        ]
+      }
+    ]
+  },
+  "retry_count": 2,
+  "max_retries": 5,
+  "current_activity": "Fix verify failures: 5 blocking issues (instanceid fallback, search descendants, background menu, debounce, IMGUI)",
+  "research_docs": [
+    ".orchestra/research/hierarchy-ue5-outliner.md",
+    ".orchestra/research/hierarchy-unity-tech-stack.md",
+    ".orchestra/research/hierarchy-style-reference.md"
+  ],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Data + Settings 永続化 (T1)",
+      "status": "completed",
+      "assignee": "foundation",
+      "started_at": "2026-05-19T09:05:42.792Z",
+      "completed_at": "2026-05-19T09:08:25.354Z"
+    },
+    {
+      "id": "task-002",
+      "title": "Styles + USS (T2)",
+      "status": "completed",
+      "assignee": "foundation",
+      "started_at": "2026-05-19T09:05:42.837Z",
+      "completed_at": "2026-05-19T09:08:25.398Z"
+    },
+    {
+      "id": "task-003",
+      "title": "VirtualFolderManager (T3)",
+      "status": "completed",
+      "assignee": "folder-core",
+      "started_at": "2026-05-19T09:05:42.840Z",
+      "completed_at": "2026-05-19T09:14:17.240Z"
+    },
+    {
+      "id": "task-004",
+      "title": "Database Scene Scan (T4)",
+      "status": "completed",
+      "assignee": "folder-core",
+      "started_at": "2026-05-19T09:05:42.842Z",
+      "completed_at": "2026-05-19T09:14:17.287Z"
+    },
+    {
+      "id": "task-005",
+      "title": "HierarchyTreeView (T5)",
+      "status": "completed",
+      "assignee": "ui-view",
+      "started_at": "2026-05-19T09:14:29.965Z",
+      "completed_at": "2026-05-19T09:24:53.053Z"
+    },
+    {
+      "id": "task-006",
+      "title": "Toolbar (T6)",
+      "status": "completed",
+      "assignee": "ui-view",
+      "started_at": "2026-05-19T09:05:42.843Z",
+      "completed_at": "2026-05-19T09:14:17.289Z"
+    },
+    {
+      "id": "task-007",
+      "title": "FilterEngine (T7)",
+      "status": "completed",
+      "assignee": "ux-features",
+      "started_at": "2026-05-19T09:14:30.013Z",
+      "completed_at": "2026-05-19T09:24:53.093Z"
+    },
+    {
+      "id": "task-008",
+      "title": "VisibilityController (T8)",
+      "status": "completed",
+      "assignee": "ux-features",
+      "started_at": "2026-05-19T09:08:29.748Z",
+      "completed_at": "2026-05-19T09:14:17.290Z"
+    },
+    {
+      "id": "task-009",
+      "title": "SelectionSync (T9)",
+      "status": "completed",
+      "assignee": "ux-features",
+      "started_at": "2026-05-19T09:24:57.657Z",
+      "completed_at": "2026-05-19T09:40:48.169Z"
+    },
+    {
+      "id": "task-010",
+      "title": "DragAndDrop (T10)",
+      "status": "completed",
+      "assignee": "interactions",
+      "started_at": "2026-05-19T09:24:57.705Z",
+      "completed_at": "2026-05-19T09:40:48.210Z"
+    },
+    {
+      "id": "task-011",
+      "title": "ContextMenu (T11)",
+      "status": "completed",
+      "assignee": "interactions",
+      "started_at": "2026-05-19T09:24:57.707Z",
+      "completed_at": "2026-05-19T09:40:48.212Z"
+    },
+    {
+      "id": "task-012",
+      "title": "Window Integration (T12)",
+      "status": "completed",
+      "assignee": "integration",
+      "started_at": "2026-05-19T09:40:52.571Z",
+      "completed_at": "2026-05-19T09:44:59.710Z"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "pipeline_id": "jp-shiranui-isuzu-utility-tools-2026-05-19-05131d",
+  "project_cwd": "H:\\Unity Projects\\Unity6.1-URP17-ITS2\\Packages\\jp.shiranui-isuzu.utility-tools",
+  "current_state": "done",
+  "created_at": "2026-05-19T11:05:12.112Z",
+  "description": "HierarchyDragAndDrop.cs の二重Drag開始バグ修正: OnSetupDragAndDrop の startArgs リターンと DragAndDrop.StartDrag 手動呼び出しが重複している",
+  "history": [
+    {
+      "from": "init",
+      "to": "spec_ready",
+      "at": "2026-05-19T11:05:25.241Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-19T11:05:25.617Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_passed",
+      "at": "2026-05-19T11:05:26.049Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_passed",
+      "to": "team_spawned",
+      "at": "2026-05-19T11:05:26.486Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T11:05:39.158Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T11:05:39.574Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_passed",
+      "at": "2026-05-19T11:05:39.968Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_passed",
+      "to": "done",
+      "at": "2026-05-19T11:05:40.364Z",
+      "actor": "orchestrator"
+    }
+  ],
+  "spec": {
+    "requirements_path": null,
+    "design_path": null,
+    "tasks_path": null
+  },
+  "codex_reviews": [],
+  "team": {
+    "team_name": null,
+    "members": []
+  },
+  "retry_count": 0,
+  "max_retries": 5
+}

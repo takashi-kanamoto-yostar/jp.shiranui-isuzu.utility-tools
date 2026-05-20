@@ -1,0 +1,892 @@
+{
+  "pipeline_id": "jp-shiranui-isuzu-utility-tools-2026-05-20-65792d",
+  "project_cwd": "H:\\Unity Projects\\Unity6.1-URP17-ITS2\\Packages\\jp.shiranui-isuzu.utility-tools",
+  "current_state": "team_spawned",
+  "created_at": "2026-05-20T03:22:37.083Z",
+  "description": "OriginalHierarchy/ProjectBrowser の改良: Shortcuts/Selection/UI を Unity公式実装 (H:\\Unity Projects\\UnitySource) 準拠で置き換え (破壊的変更可)",
+  "history": [
+    {
+      "from": "init",
+      "to": "pre_spec_research",
+      "at": "2026-05-20T03:27:45.900Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "pre_spec_research",
+      "to": "spec_ready",
+      "at": "2026-05-20T03:45:12.866Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-20T04:31:30.651Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_passed",
+      "at": "2026-05-20T04:31:58.228Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (warn)"
+    },
+    {
+      "from": "review_passed",
+      "to": "team_spawned",
+      "at": "2026-05-20T04:34:36.927Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-20T05:29:07.396Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-20T05:29:11.012Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-20T05:31:37.220Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-20T05:32:48.579Z",
+      "actor": "orchestrator",
+      "note": "Retry #1"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-20T05:43:40.263Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-20T05:43:40.667Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-20T05:46:20.942Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-20T05:47:42.287Z",
+      "actor": "orchestrator",
+      "note": "Retry #2"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-20T05:57:24.452Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-20T05:57:24.851Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-20T06:00:39.469Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-20T06:01:44.476Z",
+      "actor": "orchestrator",
+      "note": "Retry #3"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-20T06:09:32.698Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-20T06:09:33.106Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-20T06:13:38.721Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-20T06:13:47.151Z",
+      "actor": "orchestrator",
+      "note": "Retry #4"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-20T06:20:44.688Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-20T06:20:45.069Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-20T06:23:34.943Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-20T06:29:54.064Z",
+      "actor": "orchestrator",
+      "note": "Retry #5"
+    }
+  ],
+  "spec": {
+    "requirements_path": ".orchestra/spec/requirements.md",
+    "design_path": ".orchestra/spec/design.md",
+    "tasks_path": ".orchestra/spec/tasks.md"
+  },
+  "codex_reviews": [
+    {
+      "review_id": "rev-001",
+      "type": "design-review",
+      "status": "warn",
+      "blocking_issues": [],
+      "warnings": [
+        "SelectionAlgorithm API/FSM lacks explicit usingArrowKeys handling for FR-1.4.",
+        "Backspace behavior conflicts between shortcut reassignability and hardcoded GoToParent.",
+        "Hierarchy rename design does not use ObjectNames.SetNameSmartWithInstanceID as required.",
+        "Asset move undo registration order may not satisfy undo acceptance criteria."
+      ],
+      "summary": "Design broadly covers requirements, but several contract mismatches should be corrected before implementation.",
+      "raw_output_path": ".orchestra/logs/codex-events-001.jsonl",
+      "completed_at": "2026-05-20T04:31:58.179Z"
+    },
+    {
+      "review_id": "rev-002",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "ProjectBrowser active/anchor selection state is not serialized and Selection.SetSelectionWithActiveInstanceID is not used",
+        "ProjectBrowser confirmed Delete calls AssetDatabase.DeleteAsset instead of MoveAssetsToTrash",
+        "HierarchyMemo implementation was removed despite FR-10.3/G7 preservation requirement"
+      ],
+      "warnings": [
+        "ProjectBrowser/Open shortcut has KeyCode.Return default despite spec default none",
+        "Command handling is duplicated between ProjectBrowserExecuteCommands and AssetView routing"
+      ],
+      "summary": "Spec-critical behavior diverges in selection persistence/sync, deletion safety, and preservation of existing HierarchyMemo functionality.",
+      "raw_output_path": ".orchestra/logs/codex-events-002.jsonl",
+      "completed_at": "2026-05-20T05:31:37.181Z"
+    },
+    {
+      "review_id": "rev-003",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "SelectionAlgorithm shift+arrow cannot shrink contiguous ranges",
+        "Rename focus loss/outside click commits instead of canceling",
+        "Asset clipboard rejects paste destination Assets root",
+        "ProjectBrowser Rename shortcut has forbidden F2 default",
+        "Prefab Mode StageBridge acceptance test is Explicit/manual"
+      ],
+      "warnings": [
+        "Immutable package checks approximate PackageInfo.IsImmutable with PackageSource",
+        "Many implementation files are untracked, so git diff alone is incomplete"
+      ],
+      "summary": "Spec-critical behavior diverges in selection, rename, clipboard, shortcut defaults, and required automated coverage.",
+      "raw_output_path": ".orchestra/logs/codex-events-003.jsonl",
+      "completed_at": "2026-05-20T05:46:20.889Z"
+    },
+    {
+      "review_id": "rev-004",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "Hierarchy D&D Above/Below drop does not apply sibling index",
+        "Hierarchy Stage integration does not use StageNavigationManager/currentStage contract",
+        "GameObject inline rename does not generate unique sibling names",
+        "ProjectBrowser D&D Move does not use Undo.RegisterAssetsMoveUndo before MoveAsset"
+      ],
+      "warnings": [
+        "ProjectBrowser rename session is static and breaks multi-window isolation",
+        "Large deletions outside design.md target list were not deeply reviewed",
+        "No pre-run test result was present in the bundle"
+      ],
+      "summary": "Spec-critical behavior is still missing or incompatible with the requested Unity-official semantics.",
+      "raw_output_path": ".orchestra/logs/codex-events-004.jsonl",
+      "completed_at": "2026-05-20T06:00:39.418Z"
+    },
+    {
+      "review_id": "rev-005",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "ProjectBrowser Delete/Duplicate do not exclude Assets root, package roots, or immutable packages as required by FR-8.7.",
+        "ProjectBrowser Delete/DeletePermanent shortcuts are not registered through [Shortcut], and key handling remains hardcoded in EditorCommandRouter contrary to design §4.5."
+      ],
+      "warnings": [
+        "Tests were not run per instruction; no orchestrator test output was included in the bundle."
+      ],
+      "summary": "ProjectBrowser asset operation safety and shortcut registration requirements are not satisfied.",
+      "raw_output_path": ".orchestra/logs/codex-events-005.jsonl",
+      "completed_at": "2026-05-20T06:13:38.666Z"
+    },
+    {
+      "review_id": "rev-006",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "SelectionAlgorithm and callers do not preserve Shift-arrow anchor/no-gaps behavior required by FR-1.4, breaking Unity-compatible range selection."
+      ],
+      "warnings": [
+        "ProjectBrowser DragAndDropController bypasses the shared DragAndDropDelay/DropPositionResolver/AutoExpandTimer path required by FR-4/T3.7."
+      ],
+      "summary": "Selection behavior diverges from spec in both tools; implementation should not pass until anchor persistence and Shift-arrow topology logic are corrected.",
+      "raw_output_path": ".orchestra/logs/codex-events-006.jsonl",
+      "completed_at": "2026-05-20T06:23:34.900Z"
+    }
+  ],
+  "team": {
+    "team_name": "original-hierarchy-project-browser-impl",
+    "members": [
+      {
+        "name": "shared-worker",
+        "role": "Editor/Shared common foundation",
+        "model": "opus",
+        "tasks_assigned": [
+          "T1.1",
+          "T1.2",
+          "T1.3",
+          "T1.4",
+          "T1.5",
+          "T1.6",
+          "T1.7",
+          "T1.8"
+        ]
+      },
+      {
+        "name": "hierarchy-worker",
+        "role": "OriginalHierarchy implementation",
+        "model": "opus",
+        "tasks_assigned": [
+          "T2.1",
+          "T2.2",
+          "T2.3",
+          "T2.4",
+          "T2.5",
+          "T2.6",
+          "T2.7",
+          "T2.8",
+          "T2.9",
+          "T2.10",
+          "T2.11",
+          "T2.12"
+        ]
+      },
+      {
+        "name": "project-browser-worker",
+        "role": "ProjectBrowser implementation",
+        "model": "opus",
+        "tasks_assigned": [
+          "T3.1",
+          "T3.2",
+          "T3.3",
+          "T3.4",
+          "T3.5",
+          "T3.6",
+          "T3.7",
+          "T3.8",
+          "T3.9",
+          "T3.10",
+          "T3.11",
+          "T3.12"
+        ]
+      },
+      {
+        "name": "test-worker",
+        "role": "Editor tests + smoke + benchmarks",
+        "model": "opus",
+        "tasks_assigned": [
+          "T4.1",
+          "T4.2",
+          "T4.3",
+          "T4.4",
+          "T4.5",
+          "T4.6",
+          "T4.7",
+          "T4.8",
+          "T4.9",
+          "T4.10",
+          "T4.11"
+        ]
+      }
+    ]
+  },
+  "retry_count": 5,
+  "max_retries": 5,
+  "research_docs": [
+    ".orchestra/research/unity-hierarchy.md",
+    ".orchestra/research/unity-project-browser.md",
+    ".orchestra/research/unity-shortcut-manager.md",
+    ".orchestra/research/unity-treeview-base.md",
+    ".orchestra/research/current-original-hierarchy.md",
+    ".orchestra/research/current-project-browser.md",
+    ".orchestra/research/unity-treeview-public-api.md",
+    ".orchestra/research/unity-asset-clipboard-and-create.md",
+    ".orchestra/research/unity-rename-overlay.md",
+    ".orchestra/research/unity-search-filter.md",
+    ".orchestra/research/unity-object-list-area.md",
+    ".orchestra/research/unity-drag-and-drop-api.md",
+    ".orchestra/research/unity-selection-inspector.md",
+    ".orchestra/research/unity-stage-prefab-mode.md",
+    ".orchestra/research/unity-hierarchy-decoration.md",
+    ".orchestra/research/web-official-docs.md",
+    ".orchestra/research/unity-uitoolkit-hierarchy.md",
+    ".orchestra/research/unity-prefab-utility.md",
+    ".orchestra/research/unity-asset-database-events.md",
+    ".orchestra/research/unity-editorwindow-lifecycle.md",
+    ".orchestra/research/unity-hierarchy-extra-features.md"
+  ],
+  "tasks": [
+    {
+      "id": "T1-1",
+      "title": "SelectionAlgorithm 実装",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:38:08.383Z",
+      "completed_at": "2026-05-20T04:38:42.012Z"
+    },
+    {
+      "id": "T1-2",
+      "title": "SelectionSync ヘルパ",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:38:42.374Z",
+      "completed_at": "2026-05-20T04:39:04.110Z"
+    },
+    {
+      "id": "T1-3",
+      "title": "IsuzuRenameOverlay<T> 実装",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:39:04.479Z",
+      "completed_at": "2026-05-20T04:40:00.785Z"
+    },
+    {
+      "id": "T1-4",
+      "title": "DragAndDropDelay",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:40:01.176Z",
+      "completed_at": "2026-05-20T04:40:18.807Z"
+    },
+    {
+      "id": "T1-5",
+      "title": "DropPositionResolver + AutoExpandTimer",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:40:19.177Z",
+      "completed_at": "2026-05-20T04:40:46.736Z"
+    },
+    {
+      "id": "T1-6",
+      "title": "IsuzuAssetClipboard",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:40:47.112Z",
+      "completed_at": "2026-05-20T04:41:41.262Z"
+    },
+    {
+      "id": "T1-7",
+      "title": "IsuzuShortcutContextBase + IsuzuShortcutIds",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:41:41.624Z",
+      "completed_at": "2026-05-20T04:42:13.802Z"
+    },
+    {
+      "id": "T1-8",
+      "title": "ListKeyboardNavigator",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T04:42:14.174Z",
+      "completed_at": "2026-05-20T04:42:32.718Z"
+    },
+    {
+      "id": "T2-1",
+      "title": "OriginalHierarchyShortcutContext + Shortcuts",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:51:52.744Z",
+      "completed_at": "2026-05-20T04:52:21.538Z"
+    },
+    {
+      "id": "T2-2",
+      "title": "HierarchyTreeViewState + HierarchyTreeView rewrite",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:55:30.316Z",
+      "completed_at": "2026-05-20T04:57:06.203Z"
+    },
+    {
+      "id": "T2-3",
+      "title": "HierarchyRenameAdapter + インラインリネーム",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:54:36.941Z",
+      "completed_at": "2026-05-20T04:54:52.118Z"
+    },
+    {
+      "id": "T2-4",
+      "title": "HierarchyDragAndDrop rewrite",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:57:06.561Z",
+      "completed_at": "2026-05-20T04:57:56.814Z"
+    },
+    {
+      "id": "T2-5",
+      "title": "HierarchyPrefabGuard",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:52:41.285Z",
+      "completed_at": "2026-05-20T04:53:02.825Z"
+    },
+    {
+      "id": "T2-6",
+      "title": "HierarchyExecuteCommands",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:54:52.472Z",
+      "completed_at": "2026-05-20T04:55:29.962Z"
+    },
+    {
+      "id": "T2-7",
+      "title": "HierarchyStageBridge",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:52:21.898Z",
+      "completed_at": "2026-05-20T04:52:40.919Z"
+    },
+    {
+      "id": "T2-8",
+      "title": "HierarchyDatabase rewrite",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:53:03.183Z",
+      "completed_at": "2026-05-20T04:53:52.609Z"
+    },
+    {
+      "id": "T2-9",
+      "title": "HierarchySelectionSync rewrite",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:53:52.964Z",
+      "completed_at": "2026-05-20T04:54:36.580Z"
+    },
+    {
+      "id": "T2-10",
+      "title": "HierarchyContextMenu 簡素化",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:57:57.196Z",
+      "completed_at": "2026-05-20T04:58:21.179Z"
+    },
+    {
+      "id": "T2-11",
+      "title": "OriginalHierarchyWindow ライフサイクル",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:58:33.937Z",
+      "completed_at": "2026-05-20T05:00:37.365Z"
+    },
+    {
+      "id": "T2-12",
+      "title": "VirtualFolderManager 互換確認",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T04:58:21.541Z",
+      "completed_at": "2026-05-20T04:58:33.574Z"
+    },
+    {
+      "id": "T3-1",
+      "title": "ProjectBrowserShortcutContext + Shortcuts",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:52:11.920Z",
+      "completed_at": "2026-05-20T04:52:40.342Z"
+    },
+    {
+      "id": "T3-2",
+      "title": "ProjectBrowserDatabase rewrite (OnPostprocessAllAssets 5引数)",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:52:40.713Z",
+      "completed_at": "2026-05-20T04:54:44.325Z"
+    },
+    {
+      "id": "T3-3",
+      "title": "FilterEngine rewrite (FindAssets 直叩き)",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:54:44.682Z",
+      "completed_at": "2026-05-20T04:55:51.588Z"
+    },
+    {
+      "id": "T3-4",
+      "title": "FolderTreeView rewrite (TreeView<int>)",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:55:51.951Z",
+      "note": "kept UI Toolkit TreeView (existing) - IMGUI rewrite would force breaking the surrounding UI Toolkit window architecture; folder enumerations updated to use new Database O(1) path lookup",
+      "completed_at": "2026-05-20T04:56:03.273Z"
+    },
+    {
+      "id": "T3-5",
+      "title": "AssetView rewrite (Tiles/List/Details)",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:56:03.634Z",
+      "completed_at": "2026-05-20T04:58:04.169Z"
+    },
+    {
+      "id": "T3-6",
+      "title": "AssetRenameAdapter + インラインリネーム",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:58:04.536Z",
+      "completed_at": "2026-05-20T04:59:14.161Z"
+    },
+    {
+      "id": "T3-7",
+      "title": "DragAndDropController rewrite",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T04:59:14.527Z",
+      "completed_at": "2026-05-20T05:00:24.721Z"
+    },
+    {
+      "id": "T3-8",
+      "title": "ProjectBrowserExecuteCommands",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:00:25.085Z",
+      "completed_at": "2026-05-20T05:00:50.418Z"
+    },
+    {
+      "id": "T3-9",
+      "title": "ProjectBrowserAssetOperations 簡素化",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:00:50.778Z",
+      "completed_at": "2026-05-20T05:01:28.925Z"
+    },
+    {
+      "id": "T3-10",
+      "title": "NavigationHistory + Backspace 衝突解消",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:01:29.300Z",
+      "completed_at": "2026-05-20T05:01:41.523Z"
+    },
+    {
+      "id": "T3-11",
+      "title": "ProjectBrowserWindow ライフサイクル",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:01:41.899Z",
+      "completed_at": "2026-05-20T05:02:32.760Z"
+    },
+    {
+      "id": "T3-12",
+      "title": "ContextMenuController 整理",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:02:33.145Z",
+      "completed_at": "2026-05-20T05:02:55.567Z"
+    },
+    {
+      "id": "T4-1",
+      "title": "SelectionAlgorithm テスト",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:14:00.571Z",
+      "completed_at": "2026-05-20T05:17:23.596Z"
+    },
+    {
+      "id": "T4-2",
+      "title": "IsuzuRenameOverlay テスト",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:17:23.956Z",
+      "completed_at": "2026-05-20T05:18:06.596Z"
+    },
+    {
+      "id": "T4-3",
+      "title": "DragAndDropDelay テスト",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:18:06.973Z",
+      "completed_at": "2026-05-20T05:18:36.053Z"
+    },
+    {
+      "id": "T4-4",
+      "title": "IsuzuAssetClipboard テスト",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:18:36.414Z",
+      "completed_at": "2026-05-20T05:20:00.325Z"
+    },
+    {
+      "id": "T4-5",
+      "title": "HierarchyPrefabGuard テスト",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:20:00.721Z",
+      "completed_at": "2026-05-20T05:21:08.894Z"
+    },
+    {
+      "id": "T4-6",
+      "title": "HierarchyStageBridge テスト",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:21:09.267Z",
+      "completed_at": "2026-05-20T05:21:31.694Z"
+    },
+    {
+      "id": "T4-7",
+      "title": "ProjectBrowserDatabase テスト拡張",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:21:32.052Z",
+      "completed_at": "2026-05-20T05:23:22.064Z"
+    },
+    {
+      "id": "T4-8",
+      "title": "Smoke (Domain Reload 復元)",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:23:22.438Z",
+      "completed_at": "2026-05-20T05:24:17.783Z"
+    },
+    {
+      "id": "T4-9",
+      "title": "refactor-style 適合",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:24:18.145Z",
+      "completed_at": "2026-05-20T05:27:16.272Z"
+    },
+    {
+      "id": "T4-10",
+      "title": "EditorCommandRouter Backspace 削除確認",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:27:16.573Z",
+      "completed_at": "2026-05-20T05:27:21.847Z"
+    },
+    {
+      "id": "T4-11",
+      "title": "ベンチマーク",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:27:22.149Z",
+      "completed_at": "2026-05-20T05:28:04.009Z"
+    },
+    {
+      "id": "T5-1",
+      "title": "AssetView/ProjectBrowserData lastClickedInstanceID 永続化 + SelectionSync.PushSelection 経路化",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:35:53.930Z",
+      "completed_at": "2026-05-20T05:38:22.411Z"
+    },
+    {
+      "id": "T5-2",
+      "title": "ProjectBrowserAssetOperations.Delete を MoveAssetsToTrash 一本化",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:38:22.928Z",
+      "completed_at": "2026-05-20T05:38:45.359Z"
+    },
+    {
+      "id": "T5-3",
+      "title": "ProjectBrowser Open shortcut のデフォルト KeyCode.Return 削除",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:38:45.826Z",
+      "completed_at": "2026-05-20T05:38:59.851Z"
+    },
+    {
+      "id": "T5-4",
+      "title": "コマンド処理二重化解消 (ProjectBrowserExecuteCommands と AssetView.TryExecuteCommand)",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:39:00.331Z",
+      "completed_at": "2026-05-20T05:42:31.566Z"
+    },
+    {
+      "id": "T6-1",
+      "title": "[HOTFIX] HierarchyStageBridge を public Stage API に書き直し",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T05:51:01.954Z",
+      "completed_at": "2026-05-20T05:56:03.199Z"
+    },
+    {
+      "id": "T6-2",
+      "title": "[HOTFIX] HierarchyRenameAdapter で SetNameSmartWithInstanceID を排除",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T05:51:02.011Z",
+      "completed_at": "2026-05-20T05:56:03.243Z"
+    },
+    {
+      "id": "T6-3",
+      "title": "[HOTFIX] ProjectBrowserWindow の ShortcutManager 呼出を static に",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:51:02.014Z",
+      "completed_at": "2026-05-20T05:56:03.245Z"
+    },
+    {
+      "id": "T6-4",
+      "title": "[HOTFIX] AssetRenameAdapter の EditorTextPrompt 参照解消",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:51:02.015Z",
+      "completed_at": "2026-05-20T05:56:03.246Z"
+    },
+    {
+      "id": "T6-5",
+      "title": "[HOTFIX] PackageInfo ambiguous 参照を fully-qualify",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:51:02.017Z",
+      "completed_at": "2026-05-20T05:56:03.249Z"
+    },
+    {
+      "id": "T6-6",
+      "title": "[HOTFIX] SelectionAlgorithm Shift+矢印で範囲縮小ロジック",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T05:51:02.019Z",
+      "completed_at": "2026-05-20T05:56:03.250Z"
+    },
+    {
+      "id": "T6-7",
+      "title": "[HOTFIX] IsuzuRenameOverlay フォーカスロスト/外側クリックを Cancel に",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T05:51:02.020Z",
+      "completed_at": "2026-05-20T05:56:03.252Z"
+    },
+    {
+      "id": "T6-8",
+      "title": "[HOTFIX] AssetRenameAdapter FocusOut を Cancel に",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:51:02.022Z",
+      "completed_at": "2026-05-20T05:56:03.254Z"
+    },
+    {
+      "id": "T6-9",
+      "title": "[HOTFIX] IsuzuAssetClipboard で Assets/ root を destination として許可",
+      "status": "completed",
+      "assignee": "shared-worker",
+      "started_at": "2026-05-20T05:51:02.023Z",
+      "completed_at": "2026-05-20T05:56:03.256Z"
+    },
+    {
+      "id": "T6-10",
+      "title": "[HOTFIX] ProjectBrowserRename shortcut のデフォルト KeyCode.F2 削除",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T05:51:02.025Z",
+      "completed_at": "2026-05-20T05:56:03.257Z"
+    },
+    {
+      "id": "T6-11",
+      "title": "[HOTFIX] HierarchyStageBridge Prefab Mode テストを [Explicit] 外し",
+      "status": "completed",
+      "assignee": "test-worker",
+      "started_at": "2026-05-20T05:51:02.026Z",
+      "completed_at": "2026-05-20T05:56:03.259Z"
+    },
+    {
+      "id": "T7-1",
+      "title": "[HOTFIX2] HierarchyDragAndDrop で Above/Below 時に SetSiblingIndex 適用",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T06:02:29.387Z",
+      "completed_at": "2026-05-20T06:04:06.989Z"
+    },
+    {
+      "id": "T7-2",
+      "title": "[HOTFIX2] HierarchyRenameAdapter で sibling 重複 '(1)' 自動付与",
+      "status": "completed",
+      "assignee": "hierarchy-worker",
+      "started_at": "2026-05-20T06:02:38.137Z",
+      "completed_at": "2026-05-20T06:04:38.510Z"
+    },
+    {
+      "id": "T7-3",
+      "title": "[HOTFIX2] DragAndDropController で Undo.RegisterAssetsMoveUndo を MoveAsset 前に呼ぶ",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T06:02:38.518Z",
+      "completed_at": "2026-05-20T06:05:30.079Z"
+    },
+    {
+      "id": "T7-4",
+      "title": "[HOTFIX2] ProjectBrowser rename session を static から per-window instance に",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T06:02:38.911Z",
+      "completed_at": "2026-05-20T06:08:45.803Z"
+    },
+    {
+      "id": "T8-1",
+      "title": "[HOTFIX3] ProjectBrowser Delete/Duplicate で root/immutable 除外",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T06:16:49.362Z",
+      "completed_at": "2026-05-20T06:17:30.026Z"
+    },
+    {
+      "id": "T8-2",
+      "title": "[HOTFIX3] Delete/DeletePermanent を [Shortcut] 化 + EditorCommandRouter からハードコード削除",
+      "status": "completed",
+      "assignee": "project-browser-worker",
+      "started_at": "2026-05-20T06:17:33.843Z",
+      "completed_at": "2026-05-20T06:20:44.330Z"
+    }
+  ]
+}

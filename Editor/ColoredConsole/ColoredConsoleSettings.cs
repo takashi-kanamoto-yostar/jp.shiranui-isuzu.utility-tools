@@ -114,8 +114,10 @@ namespace IsuzuUtilityTools.ColoredConsole
             {
                 EditorGUILayout.BeginHorizontal();
 
-                settings.tagColors[i].Tag = EditorGUILayout.TextField(settings.tagColors[i].Tag, GUILayout.Width(120));
-                settings.tagColors[i].Color = EditorGUILayout.ColorField(settings.tagColors[i].Color);
+                var entry = settings.tagColors[i];
+                entry.Tag = EditorGUILayout.TextField(entry.Tag, GUILayout.Width(120));
+                entry.Color = EditorGUILayout.ColorField(entry.Color);
+                settings.tagColors[i] = entry;
 
                 if (GUILayout.Button("-", GUILayout.Width(25)))
                 {

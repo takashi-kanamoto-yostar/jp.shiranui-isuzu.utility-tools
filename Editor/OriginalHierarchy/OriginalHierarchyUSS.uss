@@ -1,0 +1,455 @@
+/* OriginalHierarchy USS: UE5 Outliner style, aligned with ProjectBrowserWindow. */
+:root {
+    --isuzu-bg: rgb(26, 26, 26);
+    --isuzu-bg-alt: rgb(30, 30, 30);
+    --isuzu-bg-toolbar: rgb(37, 37, 37);
+    --isuzu-bg-header: rgb(34, 34, 34);
+    --isuzu-bg-statusbar: rgb(29, 29, 29);
+    --isuzu-fg: rgb(204, 204, 204);
+    --isuzu-fg-active: rgb(238, 238, 238);
+    --isuzu-fg-dim: rgb(153, 153, 153);
+    --isuzu-fg-muted: rgb(102, 102, 102);
+    --isuzu-fg-icon: rgb(85, 85, 85);
+    --isuzu-fg-icon-hover: rgb(170, 170, 170);
+    --isuzu-selection: rgb(30, 74, 110);
+    --isuzu-selection-strong: rgb(13, 42, 69);
+    --isuzu-selection-border: rgb(90, 159, 212);
+    --isuzu-hover: rgb(42, 42, 42);
+    --isuzu-border-strong: rgb(17, 17, 17);
+    --isuzu-border-weak: rgb(51, 51, 51);
+    --isuzu-border-input: rgb(58, 58, 58);
+    --isuzu-link: rgb(90, 159, 212);
+    --isuzu-folder: rgb(204, 204, 204);
+    --isuzu-row-height: 22px;
+    --isuzu-header-height: 24px;
+}
+
+.hierarchy-window {
+    flex-direction: column;
+    background-color: var(--isuzu-bg);
+    color: var(--isuzu-fg);
+    flex-grow: 1;
+}
+
+.hierarchy-toolbar {
+    flex-direction: row;
+    height: 30px;
+    min-height: 30px;
+    max-height: 30px;
+    background-color: var(--isuzu-bg-toolbar);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--isuzu-border-strong);
+    align-items: center;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    overflow: hidden;
+}
+
+.hierarchy-toolbar__inner {
+    flex-direction: row;
+    flex-grow: 1;
+    height: 24px;
+    min-height: 24px;
+    max-height: 24px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-items: center;
+}
+
+.hierarchy-toolbar__search {
+    flex-grow: 1;
+    flex-shrink: 1;
+    height: 22px;
+    min-width: 80px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-color: var(--isuzu-bg);
+    border-width: 1px;
+    border-color: var(--isuzu-border-input);
+    border-radius: 3px;
+    color: var(--isuzu-fg);
+    font-size: 11px;
+}
+
+.hierarchy-toolbar__button {
+    height: 22px;
+    min-width: 22px;
+    margin-left: 1px;
+    margin-right: 1px;
+    padding-left: 8px;
+    padding-right: 8px;
+    background-color: rgb(58, 58, 58);
+    border-width: 1px;
+    border-color: rgb(85, 85, 85);
+    border-radius: 3px;
+    color: var(--isuzu-fg-dim);
+    font-size: 11px;
+    -unity-text-align: middle-left;
+}
+
+.hierarchy-toolbar__button:hover {
+    background-color: rgb(74, 74, 74);
+    color: var(--isuzu-fg-active);
+}
+
+.hierarchy-treeview {
+    flex-grow: 1;
+    background-color: var(--isuzu-bg);
+    color: var(--isuzu-fg);
+}
+
+.hierarchy-treeview .unity-tree-view,
+.hierarchy-treeview .unity-base-tree-view,
+.hierarchy-treeview .unity-list-view,
+.hierarchy-treeview .unity-collection-view,
+.hierarchy-treeview .unity-collection-view__items-container,
+.hierarchy-treeview .unity-scroll-view,
+.hierarchy-treeview .unity-scroll-view__viewport,
+.hierarchy-treeview .unity-scroll-view__content-viewport,
+.hierarchy-treeview .unity-scroll-view__content-container,
+.hierarchy-treeview .unity-scroller,
+.hierarchy-treeview .unity-base-slider__tracker {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hierarchy-treeview .unity-multi-column-header {
+    background-color: var(--isuzu-bg-header);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--isuzu-border-weak);
+    height: var(--isuzu-header-height);
+    min-height: var(--isuzu-header-height);
+    max-height: var(--isuzu-header-height);
+}
+
+.hierarchy-treeview .unity-multi-column-view__header-container {
+    background-color: var(--isuzu-bg-header);
+    height: var(--isuzu-header-height);
+    min-height: var(--isuzu-header-height);
+    max-height: var(--isuzu-header-height);
+}
+
+.hierarchy-treeview .unity-multi-column-header__column {
+    height: var(--isuzu-header-height);
+    min-height: var(--isuzu-header-height);
+    max-height: var(--isuzu-header-height);
+    padding-left: 6px;
+    padding-right: 4px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-right-width: 1px;
+    border-right-color: rgb(45, 45, 45);
+    flex-direction: row;
+    align-items: center;
+}
+
+.hierarchy-treeview .unity-multi-column-header__column-container {
+    height: var(--isuzu-header-height);
+    min-height: var(--isuzu-header-height);
+    max-height: var(--isuzu-header-height);
+    flex-direction: row;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-grow: 1;
+}
+
+.hierarchy-treeview .unity-multi-column-header__column-title {
+    -unity-text-align: middle-left;
+    font-size: 11px;
+    color: var(--isuzu-fg-dim);
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    height: var(--isuzu-header-height);
+    flex-grow: 1;
+}
+
+.hierarchy-treeview .unity-list-view__item,
+.hierarchy-treeview .unity-tree-view__item,
+.hierarchy-treeview .unity-collection-view__item,
+.hierarchy-treeview .unity-list-view__item--alternative-background,
+.hierarchy-treeview .unity-collection-view__item--alternative-background {
+    height: var(--isuzu-row-height);
+    min-height: var(--isuzu-row-height);
+    max-height: var(--isuzu-row-height);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.hierarchy-treeview .unity-list-view__item:hover,
+.hierarchy-treeview .unity-tree-view__item:hover,
+.hierarchy-treeview .unity-collection-view__item:hover {
+    background-color: var(--isuzu-hover);
+}
+
+.hierarchy-treeview .unity-list-view__item--selected,
+.hierarchy-treeview .unity-tree-view__item--selected,
+.hierarchy-treeview .unity-base-tree-view__item--selected,
+.hierarchy-treeview .unity-base-vertical-collection-view__item--selected,
+.hierarchy-treeview .unity-collection-view__item--selected {
+    background-color: var(--isuzu-selection);
+}
+
+.hierarchy-treeview .unity-list-view__item--selected:hover,
+.hierarchy-treeview .unity-tree-view__item--selected:hover,
+.hierarchy-treeview .unity-base-tree-view__item--selected:hover,
+.hierarchy-treeview .unity-base-vertical-collection-view__item--selected:hover,
+.hierarchy-treeview .unity-collection-view__item--selected:hover {
+    background-color: var(--isuzu-selection);
+}
+
+.hierarchy-treeview .unity-multi-column-view__row-container,
+.hierarchy-treeview .unity-multi-column-view__cell,
+.hierarchy-treeview .unity-tree-view__item-content {
+    height: var(--isuzu-row-height);
+    min-height: var(--isuzu-row-height);
+    max-height: var(--isuzu-row-height);
+    background-color: rgba(0, 0, 0, 0);
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-items: center;
+}
+
+.hierarchy-treeview .unity-multi-column-view__cell {
+    border-right-width: 0;
+    overflow: hidden;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.hierarchy-treeview .unity-tree-view__item-toggle {
+    width: 14px;
+    min-width: 14px;
+    height: 14px;
+    margin-left: 0;
+    margin-right: 2px;
+    -unity-background-image-tint-color: var(--isuzu-fg-muted);
+}
+
+.hierarchy-treeview .unity-tree-view__item-indent {
+    width: 12px;
+    min-width: 12px;
+}
+
+.hierarchy-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    height: var(--isuzu-row-height);
+    min-height: var(--isuzu-row-height);
+    width: 100%;
+    min-width: 0;
+    padding-left: 2px;
+    padding-right: 2px;
+    background-color: rgba(0, 0, 0, 0);
+    overflow: hidden;
+}
+
+.hierarchy-row--folder {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hierarchy-row--ping {
+    background-color: rgba(78, 145, 204, 0.35);
+}
+
+.hierarchy-row--selected,
+.hierarchy-cell--selected,
+.hierarchy-type-label--selected,
+.hierarchy-meta-label--selected {
+    background-color: var(--isuzu-selection);
+}
+
+.hierarchy-row--selected {
+    border-left-width: 2px;
+    border-left-color: var(--isuzu-selection-border);
+    padding-left: 0;
+}
+
+.hierarchy-row--selected.hierarchy-row--inactive {
+    opacity: 1;
+}
+
+.hierarchy-icon {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    max-width: 16px;
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+    margin-left: 0;
+    margin-right: 3px;
+}
+
+.hierarchy-icon--visibility-on {
+    background-image: resource("d_scenevis_visible_hover");
+    -unity-background-image-tint-color: var(--isuzu-fg-icon-hover);
+}
+
+.hierarchy-icon--visibility-off {
+    background-image: resource("d_scenevis_hidden_hover");
+    -unity-background-image-tint-color: var(--isuzu-fg-icon);
+    opacity: 0.65;
+}
+
+.hierarchy-icon--lock-on {
+    background-image: resource("d_AssemblyLock");
+    -unity-background-image-tint-color: var(--isuzu-fg-icon-hover);
+}
+
+.hierarchy-icon--lock-off {
+    background-image: resource("d_LockIcon");
+    -unity-background-image-tint-color: var(--isuzu-fg-icon);
+    opacity: 0.6;
+}
+
+.hierarchy-icon--folder {
+    background-image: resource("d_Folder Icon");
+    -unity-background-image-tint-color: var(--isuzu-folder);
+}
+
+.hierarchy-label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    align-self: stretch;
+    color: var(--isuzu-fg);
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    margin-left: 1px;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    height: var(--isuzu-row-height);
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hierarchy-label--folder {
+    color: var(--isuzu-fg-active);
+    -unity-font-style: bold;
+}
+
+.hierarchy-row--inactive {
+    opacity: 0.72;
+}
+
+.hierarchy-icon--inactive {
+    opacity: 0.45;
+}
+
+.hierarchy-label--inactive,
+.hierarchy-type-label--inactive,
+.hierarchy-meta-label--inactive {
+    color: var(--isuzu-fg-muted);
+}
+
+.unity-collection-view__item--selected .hierarchy-label,
+.unity-list-view__item--selected .hierarchy-label,
+.unity-tree-view__item--selected .hierarchy-label,
+.hierarchy-label--selected,
+.hierarchy-type-label--selected,
+.hierarchy-meta-label--selected {
+    color: var(--isuzu-fg-active);
+}
+
+.hierarchy-icon--selected {
+    opacity: 1;
+}
+
+.hierarchy-type-label,
+.hierarchy-meta-label {
+    align-self: stretch;
+    flex-grow: 1;
+    flex-shrink: 1;
+    color: var(--isuzu-fg-dim);
+    font-size: 11px;
+    -unity-text-align: middle-left;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    height: var(--isuzu-row-height);
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hierarchy-type-label {
+    color: var(--isuzu-link);
+}
+
+.hierarchy-meta-label {
+    color: var(--isuzu-fg-dim);
+}
+
+.hierarchy-statusbar {
+    flex-direction: row;
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    background-color: var(--isuzu-bg-statusbar);
+    border-top-width: 1px;
+    border-top-color: var(--isuzu-border-strong);
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.hierarchy-statusbar__label {
+    color: var(--isuzu-fg-dim);
+    font-size: 10px;
+    -unity-text-align: middle-left;
+    height: 20px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}

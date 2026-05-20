@@ -1,0 +1,361 @@
+{
+  "pipeline_id": "jp-shiranui-isuzu-utility-tools-2026-05-19-996f88",
+  "project_cwd": "H:\\Unity Projects\\Unity6.1-URP17-ITS2\\Packages\\jp.shiranui-isuzu.utility-tools",
+  "current_state": "done",
+  "created_at": "2026-05-19T05:27:04.519Z",
+  "description": "オリジナルプロジェクトブラウザWindow (UE5 Content Browser相当) の作成",
+  "history": [
+    {
+      "from": "init",
+      "to": "pre_spec_research",
+      "at": "2026-05-19T05:28:34.423Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "pre_spec_research",
+      "to": "spec_ready",
+      "at": "2026-05-19T05:35:43.271Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-19T05:40:06.866Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_failed",
+      "at": "2026-05-19T05:40:31.019Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "review_failed",
+      "to": "spec_ready",
+      "at": "2026-05-19T05:42:30.150Z",
+      "actor": "orchestrator",
+      "note": "Retry #1"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-19T05:42:33.977Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_passed",
+      "at": "2026-05-19T05:42:54.782Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (warn)"
+    },
+    {
+      "from": "review_passed",
+      "to": "team_spawned",
+      "at": "2026-05-19T05:45:03.677Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T06:11:03.743Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T06:11:07.319Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-19T06:13:03.483Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-19T06:15:09.968Z",
+      "actor": "orchestrator",
+      "note": "Retry #2"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T08:30:07.954Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T08:30:08.550Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_passed",
+      "at": "2026-05-19T08:30:08.998Z",
+      "actor": "user"
+    },
+    {
+      "from": "verify_passed",
+      "to": "done",
+      "at": "2026-05-19T08:30:09.409Z",
+      "actor": "user"
+    }
+  ],
+  "spec": {
+    "requirements_path": ".orchestra/spec/requirements.md",
+    "design_path": ".orchestra/spec/design.md",
+    "tasks_path": ".orchestra/spec/tasks.md"
+  },
+  "codex_reviews": [
+    {
+      "review_id": "rev-001",
+      "type": "design-review",
+      "status": "fail",
+      "blocking_issues": [
+        "F4.2 requires OR semantics for multiple type filters, but design/tasks specify AND semantics."
+      ],
+      "warnings": [
+        "Single persisted viewState may conflict with multiple ProjectBrowserWindow instances.",
+        "Context menu composition between DisplayPopupMenu and GenericMenu is underspecified.",
+        "Async filter evaluation lacks stale-result cancellation/generation handling."
+      ],
+      "summary": "MVP design is broadly aligned, but the type-filter OR/AND mismatch must be fixed before implementation.",
+      "raw_output_path": ".orchestra/logs/codex-events-001.jsonl",
+      "completed_at": "2026-05-19T05:40:30.975Z"
+    },
+    {
+      "review_id": "rev-002",
+      "type": "design-review",
+      "status": "warn",
+      "blocking_issues": [],
+      "warnings": [
+        "ContextMenuController responsibility contradicts the later single GenericMenu design.",
+        "ViewState and split-pane persistence policy conflicts with F1.3/F1.4 and needs explicit scope.",
+        "Assets menu enumeration may not reliably include all Unity/third-party menu items."
+      ],
+      "summary": "Requirements are mostly covered, but design contradictions around context menu and persistence should be resolved before implementation.",
+      "raw_output_path": ".orchestra/logs/codex-events-002.jsonl",
+      "completed_at": "2026-05-19T05:42:54.726Z"
+    },
+    {
+      "review_id": "rev-003",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "F2.1 root tree does not expose Assets/ and Packages/ as required",
+        "F4 filters are bypassed on navigation/data/settings refresh",
+        "F8.3 collection D&D add and right-click remove are not wired",
+        "F9.2 settings range and visibility options do not match or are not applied",
+        "N1/T17 performance acceptance evidence is missing"
+      ],
+      "warnings": [
+        "ProjectBrowser files are currently untracked, so git diff alone may omit the implementation",
+        "git diff contains out-of-scope GitStatusOverlay deletions"
+      ],
+      "summary": "主要MVP要件に複数の未達があり、この状態では受入不可です。",
+      "raw_output_path": ".orchestra/logs/codex-events-003.jsonl",
+      "completed_at": "2026-05-19T06:13:03.407Z"
+    }
+  ],
+  "team": {
+    "team_name": "projectbrowser-impl",
+    "members": [
+      {
+        "name": "foundation",
+        "role": "Lead",
+        "model": "opus",
+        "tasks_assigned": [
+          "T01"
+        ]
+      },
+      {
+        "name": "backend",
+        "role": "Backend",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "name": "ui-core",
+        "role": "UI Core",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "T06",
+          "T07",
+          "T08",
+          "T09"
+        ]
+      },
+      {
+        "name": "ux-features",
+        "role": "UX Features",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15"
+        ]
+      },
+      {
+        "name": "polish",
+        "role": "Polish",
+        "model": "sonnet",
+        "tasks_assigned": [
+          "T16",
+          "T17",
+          "T18"
+        ]
+      }
+    ]
+  },
+  "retry_count": 2,
+  "max_retries": 5,
+  "current_activity": "Review warn の3警告 (ContextMenu責務矛盾/分割幅永続化境界/Menu列挙API不明) を spec 修正で先回り解決",
+  "research_docs": [
+    ".orchestra/research/ue5-content-browser-features.md",
+    ".orchestra/research/unity-editor-tech-stack.md",
+    ".orchestra/research/package-conventions.md"
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "パッケージ骨格セットアップ (Data/Settings/Menus/Styles/USS)",
+      "status": "completed",
+      "assignee": "foundation",
+      "started_at": "2026-05-19T05:45:14.594Z",
+      "completed_at": "2026-05-19T05:47:32.347Z"
+    },
+    {
+      "id": "T02",
+      "title": "アセット列挙基盤 (Database + OnPostprocessAllAssets)",
+      "status": "completed",
+      "assignee": "backend",
+      "completed_at": "2026-05-19T05:51:41.030Z"
+    },
+    {
+      "id": "T03",
+      "title": "ThumbnailCache 非同期パイプライン",
+      "status": "completed",
+      "assignee": "backend",
+      "completed_at": "2026-05-19T05:51:41.371Z"
+    },
+    {
+      "id": "T04",
+      "title": "NavigationHistory (Back/Forward 32段)",
+      "status": "completed",
+      "assignee": "backend",
+      "completed_at": "2026-05-19T05:51:41.738Z"
+    },
+    {
+      "id": "T05",
+      "title": "FilterEngine (OR タイプフィルタ + 世代管理)",
+      "status": "completed",
+      "assignee": "backend",
+      "completed_at": "2026-05-19T05:51:42.093Z"
+    },
+    {
+      "id": "T06",
+      "title": "ProjectBrowserWindow 骨格 + UI Toolkit ルート (複数ウィンドウ対応)",
+      "status": "completed",
+      "assignee": "ui-core",
+      "completed_at": "2026-05-19T06:00:08.240Z"
+    },
+    {
+      "id": "T07",
+      "title": "SourcesPanel + FolderTreeView (Favorites/Tree/Collections)",
+      "status": "completed",
+      "assignee": "ui-core",
+      "completed_at": "2026-05-19T06:00:08.578Z"
+    },
+    {
+      "id": "T08",
+      "title": "AssetView Tiles ビュー (currentGuid ガード)",
+      "status": "completed",
+      "assignee": "ui-core",
+      "completed_at": "2026-05-19T06:00:08.919Z"
+    },
+    {
+      "id": "T09",
+      "title": "Asset View List ビューと切替",
+      "status": "completed",
+      "assignee": "ui-core",
+      "completed_at": "2026-05-19T06:00:09.259Z"
+    },
+    {
+      "id": "T10",
+      "title": "ツールバー (検索/フィルタチップ/Path Bar/Back-Forward)",
+      "status": "completed",
+      "assignee": "ux-features",
+      "completed_at": "2026-05-19T06:10:47.527Z"
+    },
+    {
+      "id": "T11",
+      "title": "ドラッグ&ドロップ (4方向 + DragExited クリーンアップ)",
+      "status": "completed",
+      "assignee": "ux-features",
+      "completed_at": "2026-05-19T06:10:47.576Z"
+    },
+    {
+      "id": "T12",
+      "title": "コンテキストメニュー (単一 GenericMenu 統合)",
+      "status": "completed",
+      "assignee": "ux-features",
+      "completed_at": "2026-05-19T06:10:47.580Z"
+    },
+    {
+      "id": "T13",
+      "title": "お気に入り機能",
+      "status": "completed",
+      "assignee": "ux-features",
+      "completed_at": "2026-05-19T06:10:47.582Z"
+    },
+    {
+      "id": "T14",
+      "title": "フォルダカラーラベル",
+      "status": "completed",
+      "assignee": "ux-features",
+      "completed_at": "2026-05-19T06:10:47.584Z"
+    },
+    {
+      "id": "T15",
+      "title": "ローカル Static コレクション",
+      "status": "completed",
+      "assignee": "ux-features",
+      "completed_at": "2026-05-19T06:10:47.586Z"
+    },
+    {
+      "id": "T16",
+      "title": "SettingsProvider と Edit/Project Settings 統合",
+      "status": "completed",
+      "assignee": "polish",
+      "completed_at": "2026-05-19T06:10:47.587Z"
+    },
+    {
+      "id": "T17",
+      "title": "パフォーマンス検証 & UI 仕上げ (Profiler/USS/tooltip)",
+      "status": "completed",
+      "assignee": "polish",
+      "completed_at": "2026-05-19T06:11:02.972Z"
+    },
+    {
+      "id": "T18",
+      "title": "受入確認チェックリスト実行",
+      "status": "completed",
+      "assignee": "polish",
+      "completed_at": "2026-05-19T06:11:03.351Z"
+    }
+  ]
+}

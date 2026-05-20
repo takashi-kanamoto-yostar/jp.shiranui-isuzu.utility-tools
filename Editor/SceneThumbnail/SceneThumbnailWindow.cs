@@ -233,7 +233,7 @@ namespace IsuzuUtilityTools.SceneThumbnail
                     if (asset != null)
                     {
                         Selection.activeObject = asset;
-                        EditorGUIUtility.PingObject(asset);
+                        IsuzuUtilityTools.UtilityPing.Ping(asset);
                     }
 
                     e.Use();
@@ -289,7 +289,7 @@ namespace IsuzuUtilityTools.SceneThumbnail
 
                 if (asset != null)
                 {
-                    EditorGUIUtility.PingObject(asset);
+                    IsuzuUtilityTools.UtilityPing.Ping(asset);
                 }
             });
 

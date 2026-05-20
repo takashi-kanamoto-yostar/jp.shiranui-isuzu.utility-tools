@@ -1,0 +1,184 @@
+{
+  "pipeline_id": "jp-shiranui-isuzu-utility-tools-2026-05-19-9f82f2",
+  "project_cwd": "H:\\Unity Projects\\Unity6.1-URP17-ITS2\\Packages\\jp.shiranui-isuzu.utility-tools",
+  "current_state": "done",
+  "created_at": "2026-05-19T10:47:51.767Z",
+  "description": "OriginalHierarchy のスタイルを UE5 アウトライナー (参考HTML: D:\\Users\\Shiranui Isuzu\\Downloads\\ue5_outliner.html) に合わせて刷新。色・行高・カラム構成・アイコン色を統一",
+  "history": [
+    {
+      "from": "init",
+      "to": "spec_ready",
+      "at": "2026-05-19T10:48:11.779Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-19T10:50:11.899Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_passed",
+      "at": "2026-05-19T10:50:45.018Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (warn)"
+    },
+    {
+      "from": "review_passed",
+      "to": "team_spawned",
+      "at": "2026-05-19T10:50:57.614Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T10:53:40.805Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T10:53:41.283Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_failed",
+      "at": "2026-05-19T10:54:44.793Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (fail)"
+    },
+    {
+      "from": "verify_failed",
+      "to": "team_spawned",
+      "at": "2026-05-19T10:55:00.132Z",
+      "actor": "orchestrator",
+      "note": "Retry #1"
+    },
+    {
+      "from": "team_spawned",
+      "to": "impl_complete",
+      "at": "2026-05-19T10:56:48.805Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "impl_complete",
+      "to": "verify_pending",
+      "at": "2026-05-19T10:56:49.461Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "verify_pending",
+      "to": "verify_passed",
+      "at": "2026-05-19T10:57:57.169Z",
+      "actor": "orchestrator",
+      "note": "auto-transition from codex-review (warn)"
+    },
+    {
+      "from": "verify_passed",
+      "to": "done",
+      "at": "2026-05-19T10:58:10.081Z",
+      "actor": "orchestrator"
+    }
+  ],
+  "spec": {
+    "requirements_path": ".orchestra/spec/requirements.md",
+    "design_path": ".orchestra/spec/design.md",
+    "tasks_path": ".orchestra/spec/tasks.md"
+  },
+  "codex_reviews": [
+    {
+      "review_id": "rev-001",
+      "type": "design-review",
+      "status": "warn",
+      "blocking_issues": [],
+      "warnings": [
+        "F1 sort direction icon/toggle is not designed",
+        "USS variables are scoped to :root and may affect other tools",
+        "Indent/chevron UE5 sizing is left implicit",
+        "Image tint API may not affect Image.image rendering",
+        "Volume mapping may miss VolumetricFog-specific components"
+      ],
+      "summary": "Core visual refresh is mostly covered, but several requirement-coverage and compatibility risks should be addressed before implementation.",
+      "raw_output_path": ".orchestra/logs/codex-events-001.jsonl",
+      "completed_at": "2026-05-19T10:50:44.968Z"
+    },
+    {
+      "review_id": "rev-002",
+      "type": "impl-review",
+      "status": "fail",
+      "blocking_issues": [
+        "Name列ヘッダーのソート方向アイコン/クリックトグルが未実装",
+        "Name列アイコンのコンポーネント別 tint が実表示に反映されない可能性が高い"
+      ],
+      "warnings": [
+        "テスト実行結果はbundleに含まれておらず、手元実行も指示により未実施"
+      ],
+      "summary": "UE5配色とType列の大枠は実装済みだが、requirements F1とアイコン色付けの成功基準に未達リスクがある",
+      "raw_output_path": ".orchestra/logs/codex-events-002.jsonl",
+      "completed_at": "2026-05-19T10:54:44.746Z"
+    },
+    {
+      "review_id": "rev-003",
+      "type": "impl-review",
+      "status": "warn",
+      "blocking_issues": [],
+      "warnings": [
+        "VolumetricFog component coloring is not covered; only UnityEngine.Rendering.Volume is detected."
+      ],
+      "summary": "UE5 palette, column layout, Type column, and main icon color mappings are implemented; only Fog/Volume coverage has a spec gap.",
+      "raw_output_path": ".orchestra/logs/codex-events-003.jsonl",
+      "completed_at": "2026-05-19T10:57:57.128Z"
+    }
+  ],
+  "team": {
+    "team_name": "ue5-style-impl",
+    "members": [
+      {
+        "name": "stylist",
+        "role": "UE5 Style Refactor",
+        "model": "opus",
+        "tasks_assigned": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ]
+  },
+  "retry_count": 1,
+  "max_retries": 5,
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Styles定数刷新 (T1)",
+      "status": "completed",
+      "assignee": "stylist",
+      "completed_at": "2026-05-19T10:51:24.004Z"
+    },
+    {
+      "id": "task-002",
+      "title": "USS刷新 (T2)",
+      "status": "in_progress",
+      "assignee": "stylist",
+      "started_at": "2026-05-19T10:52:00.138Z"
+    },
+    {
+      "id": "task-003",
+      "title": "TreeView列構成変更 (T3)",
+      "status": "in_progress",
+      "assignee": "stylist",
+      "started_at": "2026-05-19T10:52:00.182Z"
+    },
+    {
+      "id": "task-004",
+      "title": "アイコン色マッピング (T4)",
+      "status": "completed",
+      "assignee": "stylist",
+      "started_at": "2026-05-19T10:53:01.222Z",
+      "completed_at": "2026-05-19T10:53:40.366Z"
+    }
+  ]
+}

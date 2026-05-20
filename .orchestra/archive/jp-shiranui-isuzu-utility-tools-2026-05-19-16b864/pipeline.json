@@ -1,0 +1,58 @@
+{
+  "pipeline_id": "jp-shiranui-isuzu-utility-tools-2026-05-19-16b864",
+  "project_cwd": "H:\\Unity Projects\\Unity6.1-URP17-ITS2\\Packages\\jp.shiranui-isuzu.utility-tools",
+  "current_state": "aborted",
+  "created_at": "2026-05-19T10:01:40.542Z",
+  "description": "ProjectBrowser 残課題修正: D&D・選択統一・空エリア解除・階層構造",
+  "history": [
+    {
+      "from": "init",
+      "to": "pre_spec_research",
+      "at": "2026-05-19T10:01:40.939Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "pre_spec_research",
+      "to": "spec_ready",
+      "at": "2026-05-19T10:01:41.549Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "spec_ready",
+      "to": "review_pending",
+      "at": "2026-05-19T10:01:41.927Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_pending",
+      "to": "review_passed",
+      "at": "2026-05-19T10:01:42.310Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "review_passed",
+      "to": "team_spawned",
+      "at": "2026-05-19T10:01:42.679Z",
+      "actor": "orchestrator"
+    },
+    {
+      "from": "team_spawned",
+      "to": "aborted",
+      "at": "2026-05-19T10:47:47.444Z",
+      "actor": "user",
+      "note": "User abort"
+    }
+  ],
+  "spec": {
+    "requirements_path": null,
+    "design_path": null,
+    "tasks_path": null
+  },
+  "codex_reviews": [],
+  "team": {
+    "team_name": null,
+    "members": []
+  },
+  "retry_count": 0,
+  "max_retries": 5
+}
