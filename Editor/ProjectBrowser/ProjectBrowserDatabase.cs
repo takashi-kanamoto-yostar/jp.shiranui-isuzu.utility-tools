@@ -209,11 +209,19 @@ namespace IsuzuUtilityTools.ProjectBrowser
         private static void OnProjectChanged()
         {
             // 保険: OnPostprocessAllAssets を取りこぼした場合に reload を発火する。
-            // 既に dirty が立っているなら追加スケジュール不要。
             if (AssetDatabase.IsAssetImportWorkerProcess())
             {
                 return;
             }
+
+            // OnPostprocessAllAssets は projectChanged より先に走り、拾った変更を dirty として
+            // 積む。既に積まれているならその増分更新に任せる。ここで無条件に全再構築へ格上げすると
+            // 増分の実装が一度も使われず、アセット1個の変更でも毎回インデックス全走査になる。
+            if (dirtyPending)
+            {
+                return;
+            }
+
             ScheduleFullRebuild();
         }
 
