@@ -29,7 +29,7 @@ namespace IsuzuUtilityTools.ModalTransform
         {
             SceneView.duringSceneGui += OnSceneGui;
             Selection.selectionChanged += CancelIfActive;
-            Undo.undoRedoPerformed += CancelIfActive;
+            Undo.undoRedoPerformed += AbandonIfActive;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
             EditorApplication.update += OnEditorUpdate;
             AssemblyReloadEvents.beforeAssemblyReload += CancelIfActive;
@@ -80,6 +80,22 @@ namespace IsuzuUtilityTools.ModalTransform
             }
 
             session.Cancel();
+            Discard();
+        }
+
+        /// <summary>
+        /// Ends a session without restoring or unwinding anything. Undo has already rewound the
+        /// scene by the time this runs, and touching the undo API from inside its own callback
+        /// trips an assertion in Unity.
+        /// </summary>
+        private static void AbandonIfActive()
+        {
+            if (session == null)
+            {
+                return;
+            }
+
+            session.Abandon();
             Discard();
         }
 

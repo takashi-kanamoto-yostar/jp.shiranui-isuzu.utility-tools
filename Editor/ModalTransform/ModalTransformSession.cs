@@ -260,6 +260,24 @@ namespace IsuzuUtilityTools.ModalTransform
             this.Teardown();
         }
 
+        /// <summary>
+        /// Drops the session without touching the transforms or the undo stack.
+        /// <para>
+        /// Used when an undo or redo has already rewound the scene: the snapshot no longer
+        /// describes a state worth restoring, and calling any undo API from inside
+        /// <see cref="Undo.undoRedoPerformed"/> trips Unity's "already undoing" assertion.
+        /// </para>
+        /// </summary>
+        public void Abandon()
+        {
+            if (this.IsFinished)
+            {
+                return;
+            }
+
+            this.Teardown();
+        }
+
         /// <summary>Heading for the HUD, naming the operation and the constraint.</summary>
         public string BuildHeaderLine()
         {
