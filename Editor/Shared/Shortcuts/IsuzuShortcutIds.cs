@@ -29,5 +29,12 @@ namespace IsuzuUtilityTools.Shared.Shortcuts
         public const string ProjectBrowserDelete = ProjectBrowserPrefix + "Delete";
         public const string ProjectBrowserDeletePermanent = ProjectBrowserPrefix + "DeletePermanent";
         public const string ProjectBrowserDuplicate = ProjectBrowserPrefix + "Duplicate";
+
+        // --- ModalTransform ---
+        public const string ModalTransformPrefix = "IsuzuTools/ModalTransform/";
+        public const string ModalTransformTranslate = ModalTransformPrefix + "Translate";
+        public const string ModalTransformRotate = ModalTransformPrefix + "Rotate";
+        public const string ModalTransformScale = ModalTransformPrefix + "Scale";
+        public const string ModalTransformToggleMode = ModalTransformPrefix + "ToggleMode";
     }
 }
