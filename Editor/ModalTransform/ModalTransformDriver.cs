@@ -48,11 +48,10 @@ namespace IsuzuUtilityTools.ModalTransform
                 return;
             }
 
-            var view = EditorWindow.focusedWindow as SceneView;
-            if (view == null)
-            {
-                view = SceneView.lastActiveSceneView;
-            }
+            var startedFromSceneView = EditorWindow.focusedWindow is SceneView;
+            var view = startedFromSceneView
+                ? (SceneView)EditorWindow.focusedWindow
+                : SceneView.lastActiveSceneView;
 
             if (view == null)
             {
@@ -68,6 +67,13 @@ namespace IsuzuUtilityTools.ModalTransform
             }
 
             SessionState.SetBool(HiddenFlagKey, true);
+
+            // Hierarchy から始めた場合、以降のキーは Scene View が受け取る必要がある。
+            if (!startedFromSceneView)
+            {
+                view.Focus();
+            }
+
             view.Repaint();
         }
 
